@@ -44,7 +44,7 @@ public class FlightService {
         return flights;
     }
 
-    public Flight getFlightById(Long id) {
+    public Flight getFlightById(Integer id) {
         return repository.findById(id).orElse(null);
     }
 }

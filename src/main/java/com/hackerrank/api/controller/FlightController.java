@@ -17,13 +17,11 @@ public class FlightController {
         this.service = service;
     }
 
-
     @PostMapping
     public ResponseEntity<Flight> createFlight(@RequestBody Flight flight) {
         Flight saved = service.createFlight(flight);
         return ResponseEntity.status(201).body(saved);
     }
-
 
     @GetMapping
     public ResponseEntity<List<Flight>> getFlights(
@@ -34,11 +32,11 @@ public class FlightController {
         return ResponseEntity.ok(flights);
     }
 
-
     @GetMapping("/{id}")
-    public ResponseEntity<Flight> getFlightById(@PathVariable Long id) {
+    public ResponseEntity<Flight> getFlightById(@PathVariable Integer id) {
         Flight flight = service.getFlightById(id);
-        if (flight == null) return ResponseEntity.notFound().build();
+        if (flight == null)
+            return ResponseEntity.notFound().build();
         return ResponseEntity.ok(flight);
     }
 }
