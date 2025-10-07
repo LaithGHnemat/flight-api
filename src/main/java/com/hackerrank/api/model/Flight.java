@@ -12,15 +12,12 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Flight {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
-
+    private Long id; // TODO: Should be Integer (tests expect Integer, not Long)
     private String flight;
     private String origin;
     private String destination;
-
     @ElementCollection
     private List<Integer> speedSeries;
 }

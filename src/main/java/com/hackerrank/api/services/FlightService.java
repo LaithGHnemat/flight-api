@@ -2,19 +2,18 @@ package com.hackerrank.api.services;
 
 import com.hackerrank.api.model.Flight;
 import com.hackerrank.api.repository.FlightRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class FlightService {
 
     private final FlightRepository repository;
-
-    public FlightService(FlightRepository repository) {
-        this.repository = repository;
-    }
 
     public Flight createFlight(Flight flight) {
         return repository.save(flight);
@@ -44,7 +43,7 @@ public class FlightService {
         return flights;
     }
 
-    public Flight getFlightById(Integer id) {
-        return repository.findById(id).orElse(null);
+    public Optional<Flight> getFlightById(Long id) {
+        return repository.findById(id);
     }
 }
